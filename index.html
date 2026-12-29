@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgar López Portfolio</title>
+<meta name="description" content="Portfolio of Edgar López, web and mobile developer: experience, projects and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f3f3f3);--soft:light-dark(#5c5c5c,#ababab);--line:light-dark(#111,#5a5a5a);--field:light-dark(#ececec,#232323);--blue:#9cc0ee;--acc:light-dark(#2f62b8,#9cc0ee);--k:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:.92}
+h1 span{display:block}
+h1{font-size:clamp(60px,13.2vw,208px);margin-left:-.05em}
+h2{font-size:clamp(46px,8vw,120px);margin-left:-.05em}
+h3{font-size:clamp(24px,2.5vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+b{font-weight:600}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.band{overflow-x:clip;padding:clamp(56px,8vw,120px) max(4vw,16px)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px;max-width:1440px;margin-inline:auto}
+.big{font-size:clamp(21px,2vw,28px);line-height:1.28;letter-spacing:-.015em}
+.soft{color:var(--soft)}
+
+/* portada */
+.hero{background:var(--blue);color:var(--k);min-height:min(100svh,980px);display:flex;flex-direction:column;padding:clamp(40px,7svh,72px) max(4vw,16px) 0;overflow:hidden}
+.map{display:block;width:100%;height:auto;margin-top:auto;overflow:visible}
+.map text{font-weight:600;font-size:23px;letter-spacing:-.02em;fill:var(--k)}
+.map .s{font-weight:500;font-size:16px;letter-spacing:0}
+.map a{text-decoration:none}.map a:hover text:first-of-type{text-decoration:underline}
+.map .st{fill:#fff;stroke:var(--k);stroke-width:7}
+.map a:hover .st{fill:var(--k)}
+.stops{display:none}
+
+/* foto, pintura e íconos */
+.id{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;flex:1}
+.id h1{position:relative}
+.hero{position:relative;isolation:isolate}
+.me{position:relative;flex:none;width:clamp(300px,min(39vw,64svh),600px);margin:0 3vw 10px 0}
+.foto{position:relative;aspect-ratio:1/.74;overflow:hidden}
+.foto::before{content:"";position:absolute;inset:auto 0 0;aspect-ratio:2;border-radius:999px 999px 0 0;background:#ffd23c}
+.hola{position:absolute;right:67%;top:5%;width:max-content;padding:.6em .95em .65em;border-radius:1.1em 1.1em .2em 1.1em;background:#fff;color:#111;font-size:clamp(15px,1.75vw,26px);font-weight:600;line-height:1.12;letter-spacing:-.03em;box-shadow:0 14px 30px -12px rgb(17 34 64/.5)}
+.exp2{position:absolute;left:50%;top:calc(100% - 38px);translate:-50% 0;width:max-content;display:flex;align-items:center;gap:14px;padding:12px 24px 12px 20px;border-radius:24px;background:#fff;color:#111;font-size:16px;line-height:1.25;font-weight:500;box-shadow:0 14px 30px -12px rgb(17 34 64/.5)}
+.exp2 b{font-size:64px;line-height:.8;letter-spacing:-.05em}
+.foto img{position:absolute;left:11%;bottom:0;width:78%;height:auto}
+.tec{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tec li{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 16px;border-radius:24px;background:#fff;color:#111;font-weight:500;box-shadow:0 0 0 1px rgb(17 17 17/.1),0 8px 20px -10px rgb(17 34 64/.35)}
+.tec svg{width:24px;height:24px;fill:currentColor}
+.tec .fino path{stroke:currentColor;stroke-width:.45}
+
+/* proyecto */
+.lead{grid-column:1/8}
+.meta{grid-column:9/-1;align-self:end}
+.meta div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.meta dt{color:var(--soft)}
+.go{display:inline-flex;align-items:center;gap:.5em;font-weight:600}
+.go svg{width:.8em;height:.8em}
+
+.view{margin-top:clamp(40px,5vw,72px);align-items:start}
+.pick{grid-column:1/5}
+.pick button{display:block;width:100%;min-height:44px;padding:13px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--soft);font:inherit;text-align:left;cursor:pointer}
+.pick button b{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.015em}
+.pick button b::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid currentColor;flex:none}
+.pick button span{display:none;margin:4px 0 6px 24px;color:var(--ink)}
+.pick button:hover,.pick [aria-pressed=true]{color:var(--ink)}
+.pick [aria-pressed=true] b::before{border-color:var(--acc);background:var(--acc)}
+.pick [aria-pressed=true] span{display:block}
+.shot{grid-column:5/-1;background:var(--blue);padding:clamp(16px,3.4vw,52px);aspect-ratio:16/11;display:grid;align-items:center}
+.shot img{width:100%;grid-area:1/1;clip-path:inset(100% 0 0 0)}
+.shot .now{clip-path:inset(0)}.shot .was{clip-path:inset(0 0 100% 0)}
+.pick button{position:relative}
+.pick button::after{content:"";position:absolute;left:0;top:-1px;width:100%;height:3px;background:var(--acc);transform:scaleX(var(--p,0));transform-origin:0 0}
+
+.how{margin-top:clamp(56px,7vw,104px)}
+.how h3{grid-column:1/-1}
+.how li{grid-column:span 3;position:relative;padding-top:38px}
+.how li::before{content:"";position:absolute;left:0;top:9px;width:calc(100% + 24px);height:6px;background:linear-gradient(var(--acc),var(--acc)) 0 0/calc(var(--f,1)*100%) 100% no-repeat var(--field)}
+.how li:last-child::before{width:12px;background:none}
+.how li::after{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:6px solid var(--acc)}
+.how ol{display:contents}
+.how b{display:block;font-size:20px;letter-spacing:-.015em}
+
+.appt{margin-top:clamp(56px,7vw,104px)}
+.appt h3{grid-column:1/5}.appt p{grid-column:5/11}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;max-width:1440px;margin:36px auto 0}
+figcaption{margin-top:14px;font-size:16px;line-height:1.4}
+figcaption b{display:block}
+
+/* segundo proyecto */
+.saldo{background:var(--k);color:#f6f6f6;--soft:#b3b3b3;--line:#5a5a5a}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1440px;margin:clamp(40px,5vw,72px) auto 0}
+.trio div{background:var(--blue);padding:clamp(20px,4vw,60px) clamp(16px,5vw,84px) 0;aspect-ratio:4/5;overflow:hidden}
+.trio figure:nth-child(2) div{background:#f6f6f6}
+
+/* proyectos: mención y desplegable */
+.intro{padding-bottom:clamp(28px,4vw,56px)}
+.intro h2,.intro p{grid-column:1/-1}
+.proy{padding-block:clamp(32px,4vw,60px)}
+.proy:not(.saldo) .cab{border-top:1px solid var(--line);padding-top:clamp(32px,4vw,60px)}
+.proy:not(.saldo){padding-top:0}
+.proy h2{font-size:clamp(44px,6.4vw,96px)}
+.cab{align-items:end}
+.cab .big{margin-top:20px}.cab .tec{margin-top:22px}
+.mas{grid-column:9/-1;justify-self:end;display:inline-flex;align-items:center;gap:16px;min-height:64px;padding:8px 8px 8px 28px;border:0;border-radius:32px;background:#ffd23c;color:#111;font:inherit;font-size:20px;font-weight:600;letter-spacing:-.015em;cursor:pointer}
+.mas i{position:relative;width:48px;height:48px;border-radius:50%;background:#111;flex:none}
+.mas i::before,.mas i::after{content:"";position:absolute;left:15px;top:22.5px;width:18px;height:3px;background:#fff}
+.mas i::after{rotate:90deg}
+.mas[aria-expanded=true] i,.fin i{rotate:45deg}
+.fin{grid-column:1/-1;justify-self:center;margin-top:clamp(40px,5vw,72px)}
+.det{padding-top:clamp(36px,5vw,72px)}
+.det .desc{grid-column:1/8}
+.proy{scroll-margin-top:0}
+
+/* sobre mí */
+.yo{background:#ffd23c;color:#111}
+.yo h2{grid-column:1/6}.yo .big{grid-column:6/-1}
+.cuatro{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;margin-top:clamp(12px,3vw,48px)}
+.cuatro div{border-top:2px solid #111;padding-top:14px}
+.cuatro h3{font-size:22px}.cuatro p{margin-top:8px}
+
+/* experiencia */
+.exp h2,.exp .sub{grid-column:1/-1}
+.rows{grid-column:1/-1}
+.rows li{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.rows b{grid-column:1/5;font-size:20px;letter-spacing:-.015em}
+.rows span{grid-column:5/8}.rows p{grid-column:8/-1;color:var(--soft)}
+.exp h3{grid-column:1/-1;margin-top:24px}
+.tech{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tech dt{color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.tech dd{font-size:20px;line-height:1.35;letter-spacing:-.01em;margin-top:4px}
+
+/* contacto */
+.end{background:var(--blue);color:var(--k);--soft:#111;--line:#111}
+.end h2{grid-column:1/-1}
+.end .big{grid-column:1/7}
+.end dl{grid-column:7/-1}
+.end dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;border-top:1px solid;padding:14px 0;font-size:20px}
+.end dd{overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;max-width:1440px;margin:clamp(56px,8vw,120px) auto 0;font-size:15px}
+
+@media(max-width:1080px){
+ .cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .yo h2,.yo .big{grid-column:1/-1}
+ .hero{min-height:0}
+ h1{font-size:clamp(84px,17vw,190px)}
+ .me{margin-right:0;width:clamp(250px,40vw,430px)}
+ .map{display:none}
+ .stops{display:block;margin-top:44px;padding-bottom:36px;position:relative}
+ .stops::before{content:"";position:absolute;left:10px;top:22px;bottom:-10px;width:8px;background:var(--k)}
+ .stops a{position:relative;display:block;padding:9px 0 9px 46px;min-height:62px;text-decoration:none;line-height:1.3}
+ .stops a::before{content:"";position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--k)}
+ .stops b{display:block;font-size:21px;letter-spacing:-.02em}
+}
+@media(min-width:901px) and (max-width:1080px){
+ h1{font-size:14.5vw}
+ .me{width:38vw}
+}
+@media(max-width:860px){
+ .lead,.det .desc,.mas,.meta,.pick,.shot,.appt h3,.appt p,.end .big,.end dl{grid-column:1/-1}
+ .strip{grid-template-columns:repeat(5,min(230px,62vw));overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px);padding-bottom:12px}
+ .strip figure{scroll-snap-align:start}
+ .cab .mas{justify-self:start}
+ .how li{grid-column:span 6}.how li:nth-child(2)::before{width:100%}
+ .rows b,.rows span,.rows p{grid-column:1/-1}
+ .tech{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .cuatro{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:clamp(84px,25vw,150px)}
+ .id{flex-direction:column;align-items:stretch;gap:36px}
+ .me{width:min(86vw,360px);margin:0 auto 64px}
+ .shot{overflow-x:auto;aspect-ratio:auto;margin-inline:calc(-1*max(4vw,16px))}
+ .shot img{width:600px;max-width:none}
+ .how li{grid-column:1/-1;padding:0 0 26px 42px}
+ .how .g,.how{row-gap:0}.how h3{margin-bottom:28px}
+ .how li::before,.how li:nth-child(2)::before{left:9px;top:0;width:6px;height:100%;background-size:100% calc(var(--f,1)*100%)}
+ .how li:last-child::before{display:none}
+ .trio{grid-template-columns:minmax(0,1fr)}
+ .trio div{aspect-ratio:1;padding-inline:18%}
+}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .bus{offset-path:path("M-400 60 H190 L330 200 H610 L720 90 H930 L1100 260 V420");offset-rotate:0deg;animation:go 7s cubic-bezier(.5,0,.3,1) .5s both}
+ @keyframes go{from{offset-distance:0}to{offset-distance:100%}}
+}
+@media(prefers-reduced-motion:reduce){.bus{display:none}}
+
+/* menú lateral: abajo en pantallas pequeñas */
+.menu{--n:0;position:fixed;z-index:9;display:grid;background:#fff;color:#111;box-shadow:0 0 0 1px rgb(17 17 17/.07),0 14px 36px -10px rgb(17 34 64/.32)}
+.menu::before{content:"";position:absolute;background:var(--blue);transition:transform .5s cubic-bezier(.65,0,.2,1)}
+.menu a{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:-.01em;text-decoration:none;border-radius:20px}
+.menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s cubic-bezier(.65,0,.2,1)}
+.menu a:hover svg{transform:translateY(-2px)}
+.menu a:focus-visible{outline-offset:-3px}
+@media(min-width:901px){
+ .menu{left:20px;top:50%;transform:translateY(-50%);width:92px;padding:8px;border-radius:28px;grid-auto-rows:66px}
+ .menu::before{left:8px;right:8px;top:8px;height:66px;border-radius:20px;transform:translateY(calc(var(--n)*100%))}
+ .hero,.band{padding-left:max(4vw,144px)}
+}
+@media(max-width:900px){
+ .menu{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:480px;margin-inline:auto;padding:6px;border-radius:26px;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:54px}
+ .menu::before{left:6px;top:6px;width:calc((100% - 12px)/5);height:54px;border-radius:20px;transform:translateX(calc(var(--n)*100%))}
+ .menu a{font-size:12px;letter-spacing:-.02em}
+ .end{padding-bottom:112px}
+}
+@media(prefers-reduced-motion:reduce){.menu::before,.menu svg{transition:none}}
+
+/* movimiento: solo si el visitante no pidió reducirlo */
+.mv{--e:cubic-bezier(.65,0,.2,1)}
+.mv .ln{stroke-dasharray:1;animation:draw 2.2s var(--e) both}
+.mv .st{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,1.3,.4,1) both}
+.mv .map a:nth-of-type(1) .st{animation-delay:.35s}.mv .map a:nth-of-type(2) .st{animation-delay:.8s}
+.mv .map a:nth-of-type(3) .st{animation-delay:1.2s}.mv .map a:nth-of-type(4) .st{animation-delay:1.8s}
+.mv .stops::before{transform-origin:0 0;animation:grow 1.6s var(--e) both}
+.mv .bus{animation-delay:2.2s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes grow{from{transform:scaleY(0)}}
+.mv .st,.mv .stops a::before{transition:fill .3s,background-color .3s,stroke-width .35s var(--e)}
+.mv .map a:hover .st{stroke-width:15}
+.mv .stops a:active::before{background:var(--k)}
+.mv .go svg{transition:transform .35s var(--e)}.mv .go:hover svg{transform:translate(3px,-3px)}
+.mv h1 span{transform:translateX(var(--x,0));will-change:transform}
+.mv .foto::before{transform-origin:50% 100%;animation:splat .8s cubic-bezier(.3,1.15,.4,1) .15s both}
+.mv .foto img{animation:sube .9s cubic-bezier(.2,.8,.2,1) .45s both}
+.mv .hola{transform-origin:100% 100%;animation:hola .5s cubic-bezier(.3,1.4,.5,1) 1.2s both,saluda 4s ease-in-out 1.9s infinite}
+@keyframes saluda{0%,100%{translate:0 0;rotate:0deg}12%{rotate:-5deg}24%{rotate:4deg}36%{rotate:-3deg}48%{translate:0 0;rotate:0deg}74%{translate:0 -9px}}
+@keyframes hola{from{transform:scale(0)}}
+@keyframes sube{from{transform:translateY(100%)}}
+@keyframes splat{from{scale:.2}}
+.mv .mas i{transition:rotate .45s var(--e)}
+.mv .mas:hover i{rotate:90deg}.mv .mas[aria-expanded=true]:hover i,.mv .fin:hover i{rotate:135deg}
+.mv .det:not([hidden]){animation:abre .6s ease-out}
+@keyframes abre{from{opacity:0}}
+.mv h2{transform:translateX(var(--x,0))}
+.mv .shot img{transition:clip-path .8s var(--e)}
+.mv .pick button{transition:color .3s}
+.mv .how li::after{transition:background-color .4s,transform .4s var(--e)}
+.mv .how .on::after{background:var(--acc);transform:scale(1.12)}
+.mv .strip figure,.mv .trio img{transform:translateY(var(--y,0))}
+@media(min-width:861px) and (min-height:600px){
+ .mv .story{height:400vh;margin-top:0}
+ .mv .view{position:sticky;top:0;height:100vh;margin-top:0;align-content:center}
+ .mv .shot{width:100%;max-width:calc((100vh - 80px)*16/11)}
+ .mv .how{margin-top:24px}
+}
+</style>
+</head>
+<body>
+<nav class="menu" id="menu" aria-label="Main menu">
+  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#sobre-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>About</a>
+  <a href="#experiencia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="11.5" rx="2.5"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3 13h18"/></svg>Experience</a>
+  <a href="#proyectos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/></svg>Projects</a>
+  <a href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.5H11L6.5 20v-3.5H4z"/></svg>Contact</a>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="id">
+    <h1><span>Edgar</span> <span>López</span></h1>
+    <div class="me">
+      <div class="foto"><img src="img/edgar.webp" width="924" height="924" alt="Portrait of Edgar López"></div>
+      <p class="hola">Welcome to<br>my site</p>
+      <p class="exp2"><b>2</b><span>years of experience<br>as a developer</span></p>
+    </div>
+  </div>
+  <svg class="map" viewBox="0 0 1200 340" role="group" aria-label="Portfolio sections, drawn as a route line">
+    <path class="ln" pathLength="1" d="M-400 60 H190 L330 200 H610 L720 90 H930 L1100 260 V420" fill="none" stroke="#111" stroke-width="14" stroke-linejoin="round"/>
+    <circle class="bus" r="5" fill="#fff"/>
+    <a href="#sobre-mi"><circle class="st" cx="90" cy="60" r="17"/><text x="73" y="112">About me</text><text class="s" x="73" y="136">Who I am</text></a>
+    <a href="#experiencia"><circle class="st" cx="440" cy="200" r="17"/><text x="423" y="252">Experience</text><text class="s" x="423" y="276">Work and education</text></a>
+    <a href="#proyectos"><circle class="st" cx="800" cy="90" r="17"/><text x="783" y="142">Projects</text><text class="s" x="783" y="166">RutaNova and SaldoNova</text></a>
+    <a href="#contacto"><circle class="st" cx="1100" cy="290" r="17"/><text x="1068" y="288" text-anchor="end">Contact</text><text class="s" x="1068" y="312" text-anchor="end">Let’s talk</text></a>
+  </svg>
+  <nav class="stops" aria-label="Sections">
+    <a href="#sobre-mi"><b>About me</b>Who I am</a>
+    <a href="#experiencia"><b>Experience</b>Work and education</a>
+    <a href="#proyectos"><b>Projects</b>RutaNova and SaldoNova</a>
+    <a href="#contacto"><b>Contact</b>Let’s talk</a>
+  </nav>
+</header>
+
+<main>
+<section class="band yo" id="sobre-mi">
+  <div class="g">
+    <h2>About me</h2>
+    <p class="big">I’m a programmer and IT support specialist with 2 years of experience. In that time I’ve built both technical and soft skills in the technology field.</p>
+    <div class="cuatro">
+      <div><h3>Development</h3><p>I build web applications with PHP, and mobile apps.</p></div>
+      <div><h3>Data and reports</h3><p>I work with SQL Server and MySQL databases, and create management reports in Excel.</p></div>
+      <div><h3>Education</h3><p>I hold a technical degree in Computer Systems from Universidad Don Bosco and I’m studying Computer Science Engineering online. Advanced English (C1–C2).</p></div>
+      <div><h3>What I’m looking for</h3><p>In the short term, to strengthen my problem-solving skills in technology.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band exp" id="experiencia">
+  <div class="g">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><b>Full stack developer and IT support</b><span>Leche Mukki<br>2025 – present</span><p>I started by integrating a third-party GPS app: gathering requirements, training and follow-up. Then I built the in-house tracking app that replaced it, from analysis to production. I also create reports on sales, damaged goods and projections, and support computers and the network.</p></li>
+      <li><b>IT support</b><span>Construmarket<br>2024</span><p>Support for billing and the company’s ERP. This is where I started programming: I updated the customer data view with WPF and SQL Server.</p></li>
+      <li><b>Development internship</b><span>FESA</span><p>Competitor registration form for the Copa Dorada, with a MySQL database.</p></li>
+      <li><b>Independent web design</b><span>Freelance</span><p>Websites, business email and pages connected to WhatsApp.</p></li>
+    </ul>
+    <h3>Education</h3>
+    <ul class="rows">
+      <li><b>Computer Science Engineering</b><span>Universidad Don Bosco</span><p>Online, in progress</p></li>
+      <li><b>Technical degree in Computer Systems</b><span>Universidad Don Bosco</span><p>Graduated</p></li>
+      <li><b>Full stack developer diploma</b><span>Kodigo<br>2023</span><p>React and Laravel</p></li>
+    </ul>
+    <h3>What I work with</h3>
+    <dl class="tech">
+      <div><dt>Web</dt><dd>PHP and Laravel<br>JavaScript and React<br>Bootstrap</dd></div>
+      <div><dt>Mobile and desktop</dt><dd>Dart and Flutter<br>C# with WPF<br>Java</dd></div>
+      <div><dt>Data and tools</dt><dd>SQL Server and MySQL<br>Firebase<br>Excel<br>Git and GitHub</dd></div>
+      <div><dt>Languages</dt><dd>Native Spanish<br>Advanced English</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band intro" id="proyectos">
+  <div class="g">
+    <h2>Projects</h2>
+    <p class="big">Two systems I built. Open the one you want to know more about.</p>
+  </div>
+</section>
+
+<section class="band proy" id="rutanova">
+  <div class="g cab">
+    <div class="lead">
+      <h2>RutaNova</h2>
+      <p class="big">Sales route tracking: a web dashboard for managers and an app for reps.</p>
+      <ul class="tec" aria-label="Built with"><li class="fino"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.003c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>Laravel</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.89 15.672L6.255.461A.542.542 0 017.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 00-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 001.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 00-.96 0L3.53 17.984z"/></svg>Firebase</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.314 0 2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>Flutter</li></ul>
+    </div>
+    <button class="mas" type="button" aria-expanded="false" aria-controls="det-rutanova"><span>See more</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="det" id="det-rutanova" hidden>
+  <div class="g">
+    <p class="big desc">A web dashboard that shows managers where each sales rep is, which customers they visited and how much they sold. The data comes from an app that keeps working without a signal.</p>
+    <dl class="meta">
+      <div><dt>Type</dt><dd>Web dashboard and mobile app</dd></div>
+      <div><dt>Users</dt><dd>Supervisors and sales reps</dd></div>
+      <div><dt>My role</dt><dd>The full cycle: analysis, development, testing and production</dd></div>
+      <div><dt>Access</dt><dd data-link="rutanova" data-text="Open RutaNova"></dd></div>
+    </dl>
+  </div>
+  <div class="story" id="story"><div class="g view">
+    <div class="pick" id="pick" role="group" aria-label="Dashboard screens"></div>
+    <div class="shot" id="shots" tabindex="0" role="region" aria-label="Dashboard screenshot"></div>
+  </div></div>
+
+  <div class="g how">
+    <h3>From the street to the office</h3>
+    <ol>
+      <li><b>The rep records</b>Visits, sales, new customers and GPS location.</li>
+      <li><b>The phone stores</b>With no signal, records wait and send themselves once it returns.</li>
+      <li><b>The system validates</b>It checks the time, the customer list and the distance to the customer.</li>
+      <li><b>The supervisor decides</b>They approve or void questionable visits.</li>
+    </ol>
+  </div>
+
+  <div class="g appt">
+    <h3>The sales rep’s app</h3>
+    <p class="big">Everything needed during the workday, from the first stop to the end-of-day close.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Sales rep app screens"></div>
+  <div class="g"><button class="mas fin" type="button" aria-controls="det-rutanova"><span>Close RutaNova</span><i aria-hidden="true"></i></button></div>
+  </div>
+</section>
+
+<section class="band proy saldo" id="saldonova">
+  <div class="g cab">
+    <div class="lead">
+      <h2>SaldoNova</h2>
+      <p class="big">Customer balances, invoices and credit, looked up from a phone.</p>
+      <ul class="tec" aria-label="Built with"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.314 0 2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg>Flutter</li></ul>
+    </div>
+    <button class="mas" type="button" aria-expanded="false" aria-controls="det-saldonova"><span>See more</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="det" id="det-saldonova" hidden>
+  <div class="g">
+    <p class="big desc">An app to look up a customer and get the answer right away: how much they owe, which invoices are coming due and how much credit they have left.</p>
+    <dl class="meta">
+      <div><dt>Type</dt><dd>Mobile lookup app</dd></div>
+      <div><dt>Data</dt><dd>Live, from the billing system</dd></div>
+      <div><dt>Access</dt><dd data-link="saldonova" data-text="Open SaldoNova"></dd></div>
+    </dl>
+  </div>
+  <div class="trio" id="trio"></div>
+  <div class="g"><button class="mas fin" type="button" aria-controls="det-saldonova"><span>Close SaldoNova</span><i aria-hidden="true"></i></button></div>
+  </div>
+</section>
+</main>
+
+<footer class="band end" id="contacto">
+  <div class="g">
+    <h2>Let’s talk</h2>
+    <p class="big">Do you have a team on the road, a process stuck in Excel or an idea to build? Tell me how it works today.</p>
+    <dl>
+      <div><dt>Email</dt><dd data-link="correo"></dd></div>
+      <div><dt>WhatsApp</dt><dd data-link="whatsapp"></dd></div>
+      <div><dt>LinkedIn</dt><dd data-link="linkedin" data-text="Edgar Fernando López"></dd></div>
+      <div><dt>GitHub</dt><dd data-link="github"></dd></div>
+    </dl>
+  </div>
+  <p class="foot"><span>© 2026 Edgar Fernando López Zavaleta</span><span>Screenshots are in Spanish. Their brands and data are fictional.</span></p>
+</footer>
+
+<script>
+{
+/* EDITA AQUÍ: pega tus enlaces entre las comillas. */
+const ENLACES={
+  rutanova:'',   // https://...
+  saldonova:'',  // https://...
+  correo:'edgarfernandolopez001@gmail.com',     // nombre@dominio.com
+  whatsapp:'50360170604',   // 503 y el número, solo dígitos
+  linkedin:'https://www.linkedin.com/in/edgar-fernando-lopez-zavaleta-8b0ab823b',
+  github:'https://github.com/FerNIX1'      // https://github.com/usuario
+};
+const $=s=>document.querySelector(s);
+const flecha='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10 10 2M3 2h7v7"/></svg>';
+document.querySelectorAll('[data-link]').forEach(d=>{
+  const k=d.dataset.link,v=ENLACES[k];
+  if(!v){d.textContent='Internal system, demo on request';d.className='soft';return}
+  const a=document.createElement('a');a.className='go';
+  a.href=k==='correo'?'mailto:'+v:k==='whatsapp'?'https://wa.me/'+v:v;
+  a.textContent=d.dataset.text||(k==='whatsapp'?'+'+v.replace(/^(503)(\d{4})(\d{4})$/,'$1 $2 $3'):v.replace(/^https?:\/\//,''));
+  if(d.dataset.text)a.insertAdjacentHTML('beforeend',flecha);
+  d.append(a);
+});
+
+const panel=[
+ ['tracking','Route','A rep’s actual path on a given date. Green if they visited the customer, red if not.',1200],
+ ['sincronizacion','Sync','Which phones have gone hours without sending data, before a sale is lost.',1200],
+ ['revision','Visits under review','Visits with time, customer list or distance issues wait for a decision.',1200],
+ ['reporteria','Reports','Sales, quota and progress for each rep, by day and month to date.',681],
+ ['clientes','Customers','The full customer list, with filters and a flag for those missing GPS.',1200]];
+$('#pick').innerHTML=panel.map((p,i)=>`<button type="button" id="p-${p[0]}" aria-pressed="${!i}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join('');
+$('#shots').innerHTML=panel.map(p=>`<img src="img/${p[0]}.png" width="1920" height="${p[3]}" alt="RutaNova dashboard: ${p[1]}. ${p[2]}">`).join('');
+const bs=[...$('#pick').children],im=[...$('#shots').children];
+let actual=-1;
+const ver=n=>{
+  if(n===actual)return;actual=n;
+  bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  im.forEach((m,i)=>{m.className=i<n?'was':i===n?'now':'';m.setAttribute('aria-hidden',i!==n)});
+};
+ver(0);
+
+const fig=(f,t,d,w)=>`<figure>${w?'<div>':''}<img src="img/${f}.png" width="828" height="1736" alt="Screen: ${t}">${w?'</div>':''}<figcaption><b>${t}</b><span class="soft">${d}</span></figcaption></figure>`;
+$('#strip').innerHTML=[
+ ['app-ruta','Today’s route','Customers numbered in visiting order.'],
+ ['app-lista','List','Drag to change the order.'],
+ ['app-venta','Sale','The price is already set.'],
+ ['app-cliente','New customer','GPS is captured on site.'],
+ ['app-cierre','Close','When the day ends, tracking stops.']].map(a=>fig(...a)).join('');
+$('#trio').innerHTML=[
+ ['saldo-busqueda','Search','Two letters of the name or part of the code is enough.'],
+ ['saldo-cuenta','Balance and invoices','What’s overdue, what’s coming due and how many days are left.'],
+ ['saldo-credito','Credit and contact','How much they can still buy, and the statement ready to send.']].map(a=>fig(...a,1)).join('');
+
+/* Menú: marca la sección que se está viendo */
+const menu=$('#menu'),items=[...menu.children],secs=items.map(a=>$(a.getAttribute('href')));
+const marcar=()=>{
+  let n=0;secs.forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight*.45)n=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)n=secs.length-1;
+  menu.style.setProperty('--n',n);
+  items.forEach((a,i)=>i===n?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+};
+addEventListener('scroll',marcar,{passive:true});addEventListener('resize',marcar);marcar();
+
+/* Movimiento ligado al desplazamiento */
+const root=document.documentElement,quieto=matchMedia('(prefers-reduced-motion: reduce)'),ancho=matchMedia('(min-width:861px) and (min-height:600px)');
+const story=$('#story'),h1=[...document.querySelectorAll('h1 span')],h2=[...document.querySelectorAll('h2')],
+  pasos=[...document.querySelectorAll('.how li')],fila=[...$('#strip').children],trio=[...document.querySelectorAll('.trio img')];
+const lim=v=>Math.min(1,Math.max(0,v)),suave=t=>1-(1-t)**3;
+const narra=()=>ancho.matches&&!quieto.matches;
+/* 0 cuando el elemento asoma por abajo, 1 cuando ya subió "tramo" de la ventana */
+const entra=(e,tramo)=>lim((innerHeight-e.getBoundingClientRect().top)/(innerHeight*tramo));
+const mover=()=>{
+  if(quieto.matches)return;
+  const w=innerWidth,y=scrollY;
+  h1[0].style.setProperty('--x',(y*.12).toFixed(1)+'px');
+  h1[1].style.setProperty('--x',(y*.6).toFixed(1)+'px');
+  h2.forEach(e=>e.style.setProperty('--x',((1-suave(entra(e.parentElement,.7)))*w*.14).toFixed(1)+'px'));
+  if(narra()){
+    const c=story.getBoundingClientRect(),p=lim(-c.top/(c.height-innerHeight))*panel.length,n=Math.min(panel.length-1,Math.floor(p));
+    ver(n);bs.forEach((b,i)=>b.style.setProperty('--p',i===n?lim(p-i).toFixed(3):0));
+  }else bs.forEach(b=>b.style.setProperty('--p',0));
+  const q=lim((innerHeight*.85-pasos[0].getBoundingClientRect().top)/(innerHeight*.5))*(pasos.length-1);
+  pasos.forEach((e,i)=>{e.style.setProperty('--f',lim(q-i).toFixed(3));e.classList.toggle('on',q>=i&&q>0)});
+  const s1=1-suave(entra($('#strip'),.75));
+  fila.forEach((e,i)=>e.style.setProperty('--y',(w>860?s1*i*46:0).toFixed(1)+'px'));
+  trio.forEach((e,i)=>e.style.setProperty('--y',((1-suave(entra(e.parentElement,.8)))*(w>620?22+i*12:22)).toFixed(1)+'%'));
+};
+bs.forEach((b,i)=>b.addEventListener('click',()=>{
+  if(!narra())return ver(i);
+  const c=story.getBoundingClientRect();
+  scrollTo({top:scrollY+c.top+(i+.5)/panel.length*(c.height-innerHeight),behavior:'smooth'});
+}));
+/* Proyectos: abrir y cerrar */
+const abrir=(id,si)=>{
+  const s=$('#'+id),b=s.querySelector('.cab .mas');
+  s.querySelector('.det').hidden=!si;b.setAttribute('aria-expanded',si);
+  b.firstElementChild.textContent=si?'See less':'See more';
+  mover();marcar();
+};
+document.querySelectorAll('.proy').forEach(s=>{
+  const b=s.querySelector('.cab .mas');
+  b.addEventListener('click',()=>abrir(s.id,b.getAttribute('aria-expanded')!=='true'));
+  s.querySelector('.fin').addEventListener('click',()=>{abrir(s.id,false);s.scrollIntoView({behavior:'instant',block:'center'});b.focus({preventScroll:true})});
+});
+const porEnlace=()=>{if(['#rutanova','#saldonova'].includes(location.hash)){abrir(location.hash.slice(1),true);$(location.hash).scrollIntoView()}};
+addEventListener('hashchange',porEnlace);
+let cola=0;
+const pedir=()=>{if(!cola)cola=requestAnimationFrame(()=>{cola=0;mover()})};
+const modo=()=>{root.classList.toggle('mv',!quieto.matches);
+  if(quieto.matches){document.querySelectorAll('main [style*="--"],h1 span,h2').forEach(e=>e.removeAttribute('style'))}
+  mover()};
+addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);
+quieto.addEventListener('change',modo);
+modo();porEnlace();
+}
+</script>
+</body>
+</html>
